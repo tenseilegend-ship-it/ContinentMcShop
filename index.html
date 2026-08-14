@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Continent MC 1 - Official Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+    font-family:Arial, sans-serif;
+    background:#020b18;
+}
+
+/* ================= BACKGROUND ================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% 20%,#064b91 0%,transparent 40%),
+        linear-gradient(#010714,#032b50 60%,#010b17);
+}
+
+/* Moving Water */
+
+.water{
+    position:absolute;
+    left:-20%;
+    bottom:-10%;
+    width:140%;
+    height:65%;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,160,255,.18) 0px,
+            rgba(0,100,255,.06) 4px,
+            transparent 8px,
+            transparent 18px
+        );
+
+    animation:waterMove 6s linear infinite;
+}
+
+@keyframes waterMove{
+
+    0%{
+        transform:translateX(0) skewX(-3deg);
+    }
+
+    50%{
+        transform:translateX(-45px) skewX(3deg);
+    }
+
+    100%{
+        transform:translateX(0) skewX(-3deg);
+    }
+}
+
+/* ================= PARTICLES ================= */
+
+#particles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.particle{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#00b7ff;
+
+    box-shadow:
+        0 0 8px #00b7ff,
+        0 0 20px #008cff;
+
+    animation:particleMove linear infinite;
+}
+
+@keyframes particleMove{
+
+    0%{
+        transform:translateY(110vh) translateX(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    50%{
+        transform:translateY(50vh) translateX(70px);
+    }
+
+    100%{
+        transform:translateY(-10vh) translateX(-60px);
+        opacity:0;
+    }
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:min(1200px,94%);
+    margin:auto;
+    padding:45px 0;
+    text-align:center;
+}
+
+/* ================= LOGO ================= */
+
+.logo{
+    display:inline-block;
+    margin-bottom:10px;
+
+    filter:
+        drop-shadow(0 0 10px #00aaff)
+        drop-shadow(0 0 30px #006eff);
+
+    animation:logoFloat 3s ease-in-out infinite;
+}
+
+.logo-main{
+    font-size:clamp(35px,8vw,75px);
+    font-weight:900;
+    letter-spacing:3px;
+
+    color:#16d9ff;
+
+    -webkit-text-stroke:3px #001c38;
+
+    text-shadow:
+        5px 5px 0 #07518d,
+        0 0 25px #00aaff;
+}
+
+.logo-mc{
+    font-size:clamp(45px,9vw,85px);
+    font-weight:900;
+
+    color:white;
+
+    -webkit-text-stroke:4px #001c38;
+
+    text-shadow:
+        5px 5px 0 #0872bd,
+        0 0 25px #00aaff;
+}
+
+@keyframes logoFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* ================= HEADING ================= */
+
+h1{
+    font-size:clamp(30px,6vw,60px);
+    font-weight:900;
+    margin:10px 0;
+
+    text-shadow:
+        4px 4px 0 #064b7a,
+        0 0 20px #00aaff;
+}
+
+.welcome{
+    margin:25px 0 12px;
+
+    font-size:clamp(20px,4vw,32px);
+    font-weight:900;
+
+    color:#16d9ff;
+
+    text-shadow:0 0 15px #008cff;
+}
+
+.description{
+    font-size:19px;
+    font-weight:bold;
+}
+
+.small-description{
+    margin-top:7px;
+    color:#b5d8ed;
+}
+
+/* ================= MENU ================= */
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+
+    margin:35px 0 25px;
+}
+
+.menu-btn{
+    padding:18px 10px;
+
+    border:1px solid #008cff;
+    border-radius:12px;
+
+    background:rgba(2,20,50,.85);
+
+    color:white;
+
+    font-size:17px;
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.menu-btn:hover,
+.menu-btn.active{
+    background:linear-gradient(
+        135deg,
+        #007cff,
+        #00c8ff
+    );
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 15px #008cff,
+        0 0 35px rgba(0,140,255,.5);
+}
+
+/* ================= SHOP ================= */
+
+.shop-section{
+    display:none;
+
+    padding:30px;
+
+    border:1px solid rgba(0,170,255,.7);
+    border-radius:20px;
+
+    background:rgba(1,17,40,.82);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 0 30px rgba(0,120,255,.25);
+
+    animation:sectionIn .35s ease;
+}
+
+.shop-section.active{
+    display:block;
+}
+
+@keyframes sectionIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.section-title{
+    font-size:28px;
+    font-weight:900;
+
+    color:#18d5ff;
+
+    margin-bottom:25px;
+
+    text-shadow:0 0 15px #008cff;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(190px,1fr));
+
+    gap:18px;
+}
+
+.product{
+    position:relative;
+    overflow:hidden;
+
+    padding:22px 15px;
+
+    border:1px solid #087dcc;
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5,45,85,.85),
+            rgba(1,15,35,.95)
+        );
+
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-8px) scale(1.02);
+
+    border-color:#00c8ff;
+
+    box-shadow:
+        0 0 20px rgba(0,160,255,.5);
+}
+
+.icon{
+    font-size:45px;
+    margin-bottom:12px;
+}
+
+.product h2{
+    font-size:18px;
+    min-height:35px;
+}
+
+.price{
+    margin:18px 0;
+
+    color:#ffd21c;
+
+    font-size:19px;
+    font-weight:900;
+}
+
+.request{
+    color:#20d8ff;
+    font-size:14px;
+}
+
+/* ================= BUY BUTTON ================= */
+
+.buy-btn{
+    display:block;
+
+    padding:12px;
+
+    border-radius:9px;
+
+    color:white;
+    text-decoration:none;
+
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #006eff,
+            #00bfff
+        );
+
+    box-shadow:
+        0 0 12px rgba(0,160,255,.5);
+
+    transition:.25s;
+}
+
+.buy-btn:hover{
+    transform:scale(1.05);
+
+    box-shadow:
+        0 0 20px #00aaff,
+        0 0 35px rgba(0,170,255,.6);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:40px;
+    color:#82abc5;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:750px){
+
+    .menu{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .menu-btn{
+        font-size:14px;
+    }
+
+    .shop-section{
+        padding:18px 12px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .description{
+        font-size:16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background">
+
+    <div class="water"></div>
+
+    <div id="particles"></div>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+<div class="container">
+
+    <!-- LOGO -->
+    <div class="logo">
+
+        <div class="logo-main">
+            CONTINENT
+        </div>
+
+        <div class="logo-mc">
+            MC
+        </div>
+
+    </div>
+
+
+    <h1>Continent MC 1</h1>
+
+
+    <div class="welcome">
+        ✦ Welcome To the Continent MC ✦
+    </div>
+
+
+    <p class="description">
+        Support the growth of Continent MC by purchasing exclusive
+        in-game items! ❤️
+    </p>
+
+
+    <p class="small-description">
+        All purchases directly support the development and improvement
+        of the server.
+    </p>
+
+
+    <!-- ================= MENU BUTTONS ================= -->
+
+    <div class="menu">
+
+        <button
+            class="menu-btn active"
+            onclick="showSection('ranks',this)">
+            👑 Ranks
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showSection('coins',this)">
+            🪙 Coins
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showSection('kits',this)">
+            ⚔️ Kits
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showSection('keys',this)">
+            🔑 Crate Keys
+        </button>
+
+    </div>
+
+
+    <!-- ================= RANKS ================= -->
+
+    <section id="ranks" class="shop-section active">
+
+        <div class="section-title">
+            👑 Server Ranks
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="icon">👑</div>
+                <h2>Continent+</h2>
+
+                <div class="price">
+                    NPR 699
+                </div>
+
+                <a
+                    href="YOUR_DISCORD_LINK"
+                    class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">👑</div>
+                <h2>Royal</h2>
+
+                <div class="price">
+                    NPR 599
+                </div>
+
+                <a
+                    href="YOUR_DISCORD_LINK"
+                    class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Slayer</h2>
+
+                <div class="price">
+                    NPR 399
+                </div>
+
+                <a
+                    href="YOUR_DISCORD_LINK"
+                    class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">💎</div>
+                <h2>VIP</h2>
+
+                <div class="price">
+                    NPR 199
+                </div>
+
+                <a
+                    href="YOUR_DISCORD_LINK"
+                    class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🛡️</div>
+                <h2>Yodha</h2>
+
+                <div class="price">
+                    NPR 99
+                </div>
+
+                <a
+                    href="YOUR_DISCORD_LINK"
+                    class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COINS ================= -->
+
+    <section id="coins" class="shop-section">
+
+        <div class="section-title">
+            🪙 Coins
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="icon">🪙</div>
+                <h2>100 Coins</h2>
+
+                <div class="price">
+                    NPR 20
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🪙</div>
+                <h2>500 Coins</h2>
+
+                <div class="price">
+                    NPR 60
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🪙</div>
+                <h2>1,000 Coins</h2>
+
+                <div class="price">
+                    NPR 125
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🪙</div>
+                <h2>5,000 Coins</h2>
+
+                <div class="price">
+                    NPR 550
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🪙</div>
+                <h2>10,000 Coins</h2>
+
+                <div class="price">
+                    NPR 1,250
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= KITS ================= -->
+
+    <section id="kits" class="shop-section">
+
+        <div class="section-title">
+            ⚔️ Kits
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Custom Kit</h2>
+
+                <div class="price request">
+                    Price on Request
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Continent Kit</h2>
+
+                <div class="price">
+                    NPR 399
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Royal Kit</h2>
+
+                <div class="price">
+                    NPR 299
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Slayer Kit</h2>
+
+                <div class="price">
+                    NPR 199
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>VIP Kit</h2>
+
+                <div class="price">
+                    NPR 99
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">⚔️</div>
+                <h2>Yodha Kit</h2>
+
+                <div class="price">
+                    NPR 49
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CRATE KEYS ================= -->
+
+    <section id="keys" class="shop-section">
+
+        <div class="section-title">
+            🔑 Crate Keys
+        </div>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>Continent Key</h2>
+
+                <div class="price">
+                    NPR 99
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>Slayer Key</h2>
+
+                <div class="price">
+                    NPR 79
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>Sky Key</h2>
+
+                <div class="price">
+                    NPR 49
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>Party Key</h2>
+
+                <div class="price">
+                    NPR 39
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>KOTH Key</h2>
+
+                <div class="price">
+                    NPR 29
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Buy Now
+                </a>
+            </div>
+
+
+            <div class="product">
+                <div class="icon">🔑</div>
+                <h2>Vote Key</h2>
+
+                <div class="price request">
+                    Available via Vote
+                </div>
+
+                <a href="YOUR_DISCORD_LINK" class="buy-btn">
+                    🛒 Get Now
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        © 2026 Continent MC • All Rights Reserved
+    </footer>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* SECTION SWITCH */
+
+function showSection(sectionId,button){
+
+    // Sabhi sections hide karo
+    const sections =
+        document.querySelectorAll(".shop-section");
+
+    sections.forEach(section=>{
+        section.classList.remove("active");
+    });
+
+
+    // Selected section show karo
+    const selected =
+        document.getElementById(sectionId);
+
+    selected.classList.add("active");
+
+
+    // Sabhi buttons se active hatao
+    const buttons =
+        document.querySelectorAll(".menu-btn");
+
+    buttons.forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+
+    // Clicked button active
+    button.classList.add("active");
+
+}
+
+
+/* ================= PARTICLES ================= */
+
+const particleContainer =
+    document.getElementById("particles");
+
+
+function createParticle(){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className="particle";
+
+
+    // Random horizontal position
+    particle.style.left =
+        Math.random()*100+"%";
+
+
+    // Random size
+    const size =
+        Math.random()*5+2;
+
+    particle.style.width =
+        size+"px";
+
+    particle.style.height =
+        size+"px";
+
+
+    // Random speed
+    particle.style.animationDuration =
+        Math.random()*7+5+"s";
+
+
+    // Random delay
+    particle.style.animationDelay =
+        Math.random()*5+"s";
+
+
+    particleContainer.appendChild(particle);
+
+
+    // Delete old particle
+    setTimeout(()=>{
+        particle.remove();
+    },14000);
+}
+
+
+/* Start particles */
+
+for(let i=0;i<40;i++){
+    createParticle();
+}
+
+
+/* New particles continuously */
+
+setInterval(()=>{
+    createParticle();
+},180);
+
+</script>
+
+</body>
+</html>
